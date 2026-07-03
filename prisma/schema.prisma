@@ -1,0 +1,99 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User { 
+  id    Int     @id @default(autoincrement()) 
+  email String  @unique
+  name  String?
+  posts Post[]
+} 
+
+model Post { 
+  id        Int     @id @default(autoincrement()) 
+  title     String
+  content   String? @db.Text
+  published Boolean @default(false) 
+  author    User    @relation(fields: [authorId], references: [id]) 
+  authorId  Int
+} 
+
+model File {
+  id          Int      @id @default(autoincrement())
+  filename    String   // 原始文件名
+  url         String   // 七牛云访问地址
+  key         String   // 七牛云存储key
+  size        Int      // 文件大小(字节)
+  mimeType    String   // 文件类型(image/jpeg, application/pdf)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("files") // 数据库表名
+}
+
+// 兰花分类表（春兰/蕙兰/建兰/墨兰等大类）
+model OrchidCategory {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique // 分类名称：春兰
+  sort        Int       @default(0) // 排序
+  description      String?   // 备注说明
+  img String? // 图片
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // 关联兰花
+  orchids Orchid[]
+  // 关联兰花类型
+  types OrchidType[]
+
+  @@map("orchid_category")
+}
+
+// 兰花类型表（瓣型：荷瓣/梅瓣/水仙瓣/奇花等）
+model OrchidType {
+  id          Int       @id @default(autoincrement())
+  categoryId  Int       // 所属兰花分类ID
+  name        String    // 类型名称：荷瓣
+  sort        Int       @default(0)
+  description      String?
+  img String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // 关联父分类
+  category OrchidCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  // 关联兰花
+  orchids Orchid[]
+
+  @@map("orchid_type")
+}
+
+// 兰花主表
+model Orchid {
+  id          Int       @id @default(autoincrement())
+  name        String    // 兰花品名：宋梅
+  code        String?   @unique // 编号
+  categoryId  Int       // 分类ID
+  typeId      Int       // 瓣型ID
+  price       Int       // 价格
+  stock       Int       @default(0) // 库存
+  origin      String?   // 产地
+  description String?   // 详情介绍
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  imageKeys   Json     @default("[]")
+  // 外键关联
+  category OrchidCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  type     OrchidType     @relation(fields: [typeId], references: [id], onDelete: Restrict)
+  
+}
