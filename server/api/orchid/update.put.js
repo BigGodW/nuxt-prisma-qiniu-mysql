@@ -1,21 +1,11 @@
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
   const {
-    id,
-    name,
-    code,
-    categoryId,
-    typeId,
-    price,
-    stock,
-    origin,
-    description,
-    imageKeys = []
+    id, name, code, categoryId, typeIds = [],
+    price, stock, origin, description, imageKeys = []
   } = body
   const num = Number(id)
-  if (!num || !name || !categoryId || !typeId) {
-    throw createError({ statusCode: 400, message: '必填参数缺失' })
-  }
+  if (!num || !name || !categoryId) throw createError({ statusCode:400, message:'必填参数缺失' })
 
   const data = await prisma.orchid.update({
     where: { id: num },
@@ -23,14 +13,14 @@ export default defineEventHandler(async (event) => {
       name,
       code,
       categoryId: Number(categoryId),
-      typeId: Number(typeId),
       price: Number(price),
       stock: Number(stock),
       origin,
       description,
-      imageKeys
+      imageKeys,
+      types: { set: typeIds.map(i => ({ id: Number(i) })) }
     },
-    include: { category: true, type: true }
+    include: { category: true, types: true }
   })
   return { success: true, data }
 })

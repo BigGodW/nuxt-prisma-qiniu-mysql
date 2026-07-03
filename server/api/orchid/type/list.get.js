@@ -1,12 +1,11 @@
-export default defineEventHandler(async (event) => {
-  const q = getQuery(event)
-  const where = {}
-  if (q.categoryId) where.categoryId = Number(q.categoryId)
-
+export default defineEventHandler(async () => {
   const list = await prisma.orchidType.findMany({
-    where,
     orderBy: { sort: 'asc' },
-    include: { category: { select: { id, name } } }
+    include: {
+      _count: {
+        select: { orchids: true }
+      }
+    }
   })
   return { success: true, data: list }
 })

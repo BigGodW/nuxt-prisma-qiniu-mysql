@@ -1,9 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: [
-    '@nuxt/eslint',
-    '@nuxt/ui'
-  ],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@element-plus/nuxt'],
 
   devtools: {
     enabled: true
@@ -25,6 +22,11 @@ export default defineNuxtConfig({
         commaDangle: 'never',
         braceStyle: '1tbs'
       }
+    }
+  },
+  runtimeConfig:{
+    public:{
+      qiniuDomain: process.env.QINIU_DOMAIN || ''
     }
   }
 })
