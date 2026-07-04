@@ -69,7 +69,6 @@ model OrchidType {
 model Orchid {
   id          Int       @id @default(autoincrement())
   name        String
-  code        String?   @unique
   categoryId  Int       // 仅绑定一个大类
   price       Int
   stock       Int       @default(0)
@@ -83,4 +82,39 @@ model Orchid {
   category OrchidCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   // 多瓣型 多对多
   types OrchidType[]
+}
+
+// 轮播分组（多个轮播集合）
+model CarouselGroup {
+  id          Int         @id @default(autoincrement())
+  name        String      @unique // 分组名称：首页顶部轮播、活动页轮播
+  key         String      @unique // 唯一标识key，前端根据key读取轮播
+  sort        Int         @default(0)
+  description String?     // 分组备注
+  enabled     Boolean     @default(true) // 是否启用
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  // 一对多：该分组下所有轮播图
+  items CarouselItem[]
+
+  @@map("carousel_group")
+}
+
+// 单张轮播图片
+model CarouselItem {
+  id          Int      @id @default(autoincrement())
+  groupId     Int      // 所属轮播分组ID
+  title       String?  // 图片标题
+  link        String?  // 跳转链接
+  imgKey      String   // 七牛图片key
+  sort        Int      @default(0)
+  enabled     Boolean @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // 归属分组
+  group CarouselGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@map("carousel_item")
 }

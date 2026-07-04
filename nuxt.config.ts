@@ -28,5 +28,12 @@ export default defineNuxtConfig({
     public:{
       qiniuDomain: process.env.QINIU_DOMAIN || ''
     }
+  },
+  vite: {
+    optimizeDeps: {
+      include: [
+        'dayjs/plugin/*.js',
+      ]
+    }
   }
 })

@@ -1,5 +1,5 @@
 <template>
-    <div class="container mx-auto overflow-hidden ">
+    <div class="container mx-auto overflow-hidden">
         <h1 class="text-xl font-bold mb-2 flex items-center ">
            <span class="">最新动态</span>
             <UIcon name="streamline-cyber-color:newspaper-2"></UIcon>
@@ -16,7 +16,7 @@
                             <span class="text-gray-500 text-sm">发布日期: {{ news.publishedAt }}</span>
                         </div>
                         <div class="flex-1">
-                            <img class=" aspect-video rounded-sm" :src="news.img" alt="">
+                            <div class=" aspect-video rounded-sm bg-amber-400"></div>
                         </div>
                     </div>
                 </NuxtLink>
@@ -33,14 +33,6 @@ const newsList = ref([
         summary: '这是第一条新闻的摘要这是第一条新闻的详细内容',
         content: '这是第一条新闻的详细内容这是第一条新闻的详细内容这是第一条新闻的详细内容',
         publishedAt: '2026 - 07 - 01',
-        img: 'https://picsum.photos/640/640?random=1'
-    },
-    {
-        id: 2,
-        title: '第二条新闻',
-        summary: '这是第二条新闻的摘要',
-        content: '这是第二条新闻的详细内容',
-        publishedAt: '2026 - 07 - 02',
         img: 'https://picsum.photos/640/640?random=1'
     },
     {

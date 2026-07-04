@@ -2,7 +2,7 @@
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
   const {
-    name, code, categoryId, typeIds = [],
+    name, categoryId, typeIds = [],
     price, stock = 0, origin, description, imageKeys = []
   } = body
 
@@ -12,7 +12,6 @@ export default defineEventHandler(async (event) => {
   const data = await prisma.orchid.create({
     data: {
       name,
-      code,
       categoryId: Number(categoryId),
       price: Number(price || 0),
       stock: Number(stock),

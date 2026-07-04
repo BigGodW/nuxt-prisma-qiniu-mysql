@@ -6,10 +6,10 @@
       </div>
   
       <el-card shadow="hover">
-        <el-table :data="tableData" v-loading="loading" border style="width:100%">
-          <el-table-column label="排序" prop="sort" align="center" />
-          <el-table-column label="分类名称" prop="name" align="center" />
-          <el-table-column label="封面图" align="center">
+        <el-table :data="tableData" v-loading="loading" border style="">
+          <el-table-column label="排序" prop="sort" :width="80" align="center" />
+          <el-table-column label="分类名称" prop="name"  align="center" />
+          <el-table-column label="封面图" align="center" >
             <template #default="scope">
               <el-image
                 v-if="scope.row.img"
@@ -21,8 +21,14 @@
               <span v-else class="text-gray-400">无图</span>
             </template>
           </el-table-column>
-          <el-table-column label="备注" prop="description" align="center" />
-          <el-table-column label="关联兰花" align="center">
+          <el-table-column label="备注" prop="description" 
+          class=" line-clamp-2"
+          align="center" >
+          <template #default="scope">
+            <p class="line-clamp-2"> {{ scope.row.description }} </p>
+          </template>
+        </el-table-column>  
+          <el-table-column label="关联兰花" align="center" >
             <template #default="scope">{{ scope.row._count.orchids }} 株</template>
           </el-table-column>
           <el-table-column label="操作" align="center" width="160">
